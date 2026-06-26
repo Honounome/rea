@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do Código até a Máquina</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-logo">do código<span>.</span>à máquina</a>
+      <ul class="nav-links">
+        <li><a href="#programa">Programa</a></li>
+        <li><a href="#alto-nivel">Linguagem C</a></li>
+        <li><a href="#compilador">Compilador</a></li>
+        <li><a href="#assembly">Assembly</a></li>
+        <li><a href="#montador">Montador</a></li>
+        <li><a href="#resumo">Resumo</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Como o computador entende o que você escreve?</h1>
+        <p>Você escreve código em C. O computador executa sequências de zeros e uns. Entre esses dois mundos, há uma cadeia de traduções - feita por compiladores e montadores - que transforma sua intenção em linguagem de máquina.</p>
+        <a href="#programa" class="hero-cta">Explorar o caminho</a>
+      </div>
+
+      <div class="transform-box">
+        <div class="transform-tabs">
+          <button class="transform-tab active" data-stage="0">linguagem C</button>
+          <button class="transform-tab" data-stage="1">assembly RISC-V</button>
+          <button class="transform-tab" data-stage="2">código de máquina</button>
+        </div>
+
+        <div class="transform-stage active" data-stage="0">
+          <pre><span class="kw">int</span> <span class="fn">soma</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+    <span class="kw">return</span> a + b;
+}
+
+<span class="cm">// Claro para o programador.</span>
+<span class="cm">// Mas o CPU não entende.</span></pre>
+          <div class="transform-label">passo 1: o compilador traduz para assembly</div>
+        </div>
+
+        <div class="transform-stage" data-stage="1">
+          <pre><span class="lbl">soma:</span>
+    <span class="ins">add</span>  <span class="reg">a0</span>, <span class="reg">a0</span>, <span class="reg">a1</span>  <span class="cm"># a0 = a + b</span>
+    <span class="ins">ret</span>              <span class="cm"># retorna</span>
+
+<span class="cm">// Nível mais baixo.</span>
+<span class="cm">// Ainda legível.</span></pre>
+          <div class="transform-label">passo 2: o montador converte para binário</div>
+        </div>
+
+        <div class="transform-stage" data-stage="2">
+          <pre><span class="lbl">soma:</span>
+    <span class="hex">0x00B50533</span>  <span class="cm"># add a0,a0,a1</span>
+    <span class="hex">0x00008067</span>  <span class="cm"># ret</span>
+
+<span class="cm">// Linguagem de máquina.</span>
+<span class="cm">// O que o CPU realmente executa.</span></pre>
+          <div class="transform-label">pronto para execução direta no processador</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="programa">
+    <div class="container">
+      <div class="section-header">
+        <h2>O que é um programa?</h2>
+        <p>Antes de entender a tradução, precisamos entender o que está sendo traduzido, e para quê.</p>
+      </div>
+
+      <p>Imagine que você quer ensinar alguém a fazer um bolo. Você escreve a receita em português, com palavras como "misture", "asse a 180°C" e "espere esfriar". Essa receita é sua intenção — clara para qualquer humano que a leia.</p>
+
+      <p class="mt-1">Agora imagine um robô de cozinha ultrapreciso. Este é seu computador. Ele não entende "misture levemente". Ele só executa comandos exatos: acionar o motor a 23% de velocidade, ativar aquecimento por 30 minutos com 50% de potência. Para ele chegar a esse ponto, sua receita precisa ser <strong>traduzida</strong>.</p>
+
+      <p class="mt-1">Seu processador é o robô. Ele só entende uma linguagem muito específica chamada <strong>código de máquina</strong> — sequências de números binários que representam operações elementares como "some esses dois valores" ou "armazene este resultado na memória". Nenhum processador no mundo entende diretamente palavras como <code>return a + b</code>.</p>
+
+      <p class="mt-1">Existe toda uma infraestrutura de ferramentas, compiladores e montadores que faz essa tradução automaticamente. Você escreve um código legível, e as ferramentas traduzem para código binário.</p>
+    </div>
+  </section>
+
+  <section id="alto-nivel">
+    <div class="container">
+      <div class="section-header">
+        <h2>A linguagem de alto nível</h2>
+        <p>Usaremos C como uma linguagem de exemplo. Ela foi criada para ser legível por humanos.</p>
+      </div>
+
+      <p>Observe o seguinte exemplo. Temos uma função para somar dois numeros inteiros <strong>a</strong> e <strong>b</strong>:</p>
+
+      <div class="code-wrap">
+        <div class="code-bar">
+          <span class="code-bar-title">soma.c</span>
+          <span class="code-bar-lang">C</span>
+        </div>
+        <pre><span class="cm">// Declara uma função chamada "soma"</span>
+<span class="cm">// que recebe dois inteiros e retorna um inteiro</span>
+<span class="tp">int</span> <span class="fn">soma</span>(<span class="tp">int</span> a, <span class="tp">int</span> b) {
+    <span class="kw">return</span> a + b;  <span class="cm">// calcula e devolve o resultado</span>
+}
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+    <span class="tp">int</span> resultado = <span class="fn">soma</span>(<span class="num">3</span>, <span class="num">4</span>);
+    <span class="kw">return</span> resultado;
+}</pre>
+      </div>
+
+      <p>Esse código é legível pois usa conceitos próximos do raciocínio humano: <em>nome de função</em>, <em>parâmetro de entrada</em>, <em>valor de retorno</em>. Para um programador, é imediato entender o que ele faz.</p>
+
+      <p class="mt-1">Mas o processador nunca vai ver esse texto. O que ele receberá é uma série de instruções binárias - e a tarefa do <strong>compilador</strong> fazer essa tradução.</p>
+
+      <div class="callout callout-blue mt-2">
+        <strong>Por que "alto nível"?</strong>
+        Linguagens de alto nível abstraem os detalhes da implementação do hardware. Você não precisa saber quantos registradores o processador tem, como funciona a memória ou qual é o conjunto de instruções da máquina. O compilador cuida de tudo isso.
+      </div>
+    </div>
+  </section>
+
+  <section id="compilador">
+    <div class="container">
+      <div class="section-header">
+        <h2>O compilador</h2>
+        <p>O compilador lê seu código C e produz um arquivo em linguagem assembly — muito mais próximo do que o processador entende, mas ainda legível por humanos.</p>
+      </div>
+
+      <p>Quando você executa o compilador GCC com o arquivo <code>soma.c</code>, ele analisa seu programa e a reescreve em instruções para uma arquitetura específica de processador. Usamos aqui a arquitetura <strong>RISC-V</strong>: uma arquitetura de conjunto de instruções aberta amplamente usada no ensino.</p>
+
+      <p class="mt-1">O resultado do compilador para nossa função <code>soma</code> é relativamente direto:</p>
+
+      <h3 class="mt-2 label-title">SAÍDA DO COMPILADOR:</h3>
+      <div class="asm-annotated">
+        <div class="asm-line">
+          <code><span class="lbl">soma:</span></code>
+          <span class="asm-note"><strong>rótulo (label):</strong> marca onde a função começa na memória</span>
+        </div>
+        <div class="asm-line">
+          <code>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ins">add</span> &nbsp;<span class="reg">a0</span>, <span class="reg">a0</span>, <span class="reg">a1</span></code>
+          <span class="asm-note"><strong>add:</strong> soma os registradores <code>a0</code> e <code>a1</code>, coloca o resultado em <code>a0</code></span>
+        </div>
+        <div class="asm-line">
+          <code>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ins">ret</span></code>
+          <span class="asm-note"><strong>ret:</strong> retorna ao código que chamou a função.</span>
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <h3 class="label-title">EXPERIMENTE VOCÊ MESMO : A FERRAMENTA GODBOLT</h3>
+        <p>O <strong>Godbolt Compiler Explorer</strong> é uma ferramenta online que mostra em tempo real como seu código C é compilado para assembly.</p>
+
+        <div class="godbolt-wrap mt-1">
+          <div class="godbolt-bar">
+            <span class="godbolt-title">Godbolt — GCC RISC-V</span>
+          </div>
+          <iframe 
+            src="https://godbolt.org/#g:!((g:!((g:!((h:codeEditor,i:(filename:'1',fontScale:14,fontUsePx:'0',j:1,lang:___c,selection:(endColumn:2,endLineNumber:5,positionColumn:2,positionLineNumber:5,selectionStartColumn:2,selectionStartLineNumber:5,startColumn:2,startLineNumber:5),source:'//+Os+par%C3%A2metros+chegam+nos+registradores+a0+e+a1%0A//+O+valor+de+retorno+deve+estar+em+a0%0Aint+soma(int+a,+int+b)+%7B%0A++++return+a+%2B+b%3B%0A%7D'),l:'5',n:'0',o:'C+source+%231',t:'0')),k:50,l:'4',n:'0',o:'',s:0,t:'0'),(g:!((h:compiler,i:(compiler:rv32-cgcctrunk,filters:(b:'0',binary:'1',binaryObject:'1',commentOnly:'0',debugCalls:'1',demangle:'0',directives:'0',execute:'1',intel:'1',libraryCode:'1',trim:'0',verboseDemangling:'0'),flagsViewOpen:'1',fontScale:14,fontUsePx:'0',j:1,lang:___c,libs:!(),options:'-O1',overrides:!(),selection:(endColumn:1,endLineNumber:1,positionColumn:1,positionLineNumber:1,selectionStartColumn:1,selectionStartLineNumber:1,startColumn:1,startLineNumber:1),source:1),l:'5',n:'0',o:'+RISC-V+(32-bits)+gcc+(trunk)+(Editor+%231)',t:'0')),k:50,l:'4',n:'0',o:'',s:0,t:'0')),l:'2',n:'0',o:'',t:'0')),version:4" 
+            title="Godbolt Compiler Explorer — C para RISC-V Assembly" 
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>  
+
+  <section id="assembly">
+    <div class="container">
+      <div class="section-header">
+        <h2>A linguagem assembly</h2>
+        <p>Assembly é a representação legível por humanos do código de máquina. Cada instrução em assembly corresponde a uma instrução binária do processador.</p>
+      </div>
+
+      <p>Enquanto C fala em variáveis, funções e tipos, assembly fala em <strong>registradores</strong>, <strong>endereços de memória</strong> e <strong>operações elementares</strong>. É uma linguagem muito mais próxima do hardware.</p>
+
+      <p class="mt-1">Na arquitetura RISC-V, o processador possui 32 registradores de uso geral - pequenos espaços de armazenamento ultra-rápidos dentro do próprio processador. Cada um tem um número (x0 a x31) e apelidos que indicam seu papel na <strong>convenção de chamada</strong>:</p>
+
+      <div class="table-container mt-2">
+        <table class="reg-table">
+          <thead>
+            <tr>
+              <th>Registrador</th>
+              <th>Apelido ABI</th>
+              <th>Uso convencional</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>x0</code></td>
+              <td><code>zero</code></td>
+              <td class="reg-desc">Sempre zero. Escrever aqui não faz nada — útil para descartar resultados.</td>
+            </tr>
+            <tr>
+              <td><code>x1</code></td>
+              <td><code>ra</code></td>
+              <td class="reg-desc"><em>Return address</em> — endereço para onde <code>ret</code> vai voltar após a função terminar.</td>
+            </tr>
+            <tr>
+              <td><code>x2</code></td>
+              <td><code>sp</code></td>
+              <td class="reg-desc"><em>Stack pointer</em> — aponta para o topo da pilha de memória.</td>
+            </tr>
+            <tr>
+              <td><code>x10</code></td>
+              <td><code>a0</code></td>
+              <td class="reg-desc">Primeiro argumento de função e valor de retorno. Na nossa <code>soma(a, b)</code>, <em>a</em> chega aqui e o resultado sai daqui.</td>
+            </tr>
+            <tr>
+              <td><code>x11</code></td>
+              <td><code>a1</code></td>
+              <td class="reg-desc">Segundo argumento de função. Na nossa <code>soma(a, b)</code>, <em>b</em> chega aqui.</td>
+            </tr>
+            <tr>
+              <td><code>x12–x17</code></td>
+              <td><code>a2–a7</code></td>
+              <td class="reg-desc">Argumentos adicionais de função.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-3">
+        <h3>Instruções fundamentais do RISC-V</h3>
+        <p>As instruções RISC-V seguem um padrão consistente: geralmente têm um destino e um ou dois operandos. Veja algumas das mais comuns:</p>
+
+        <div class="code-wrap mt-1">
+          <div class="code-bar">
+            <span class="code-bar-title">instruções essenciais</span>
+            <span class="code-bar-lang">RISC-V ASM</span>
+          </div>
+          <pre><span class="cm"># Operações aritméticas</span>
+<span class="ins">add</span>  <span class="reg">rd</span>, <span class="reg">rs1</span>, <span class="reg">rs2</span>   <span class="cm"># rd = rs1 + rs2</span>
+<span class="ins">sub</span>  <span class="reg">rd</span>, <span class="reg">rs1</span>, <span class="reg">rs2</span>   <span class="cm"># rd = rs1 - rs2</span>
+<span class="ins">addi</span> <span class="reg">rd</span>, <span class="reg">rs1</span>, <span class="num">imm</span>   <span class="cm"># rd = rs1 + constante</span>
+<span class="ins">li</span>   <span class="reg">rd</span>, <span class="num">imm</span>         <span class="cm"># rd = constante</span>
+
+<span class="cm"># Movimentação de dados</span>
+<span class="ins">mv</span>   <span class="reg">rd</span>, <span class="reg">rs</span>           <span class="cm"># rd = rs  (cópia de registrador)</span>
+<span class="ins">lw</span>   <span class="reg">rd</span>, <span class="num">off</span>(<span class="reg">rs</span>)     <span class="cm"># rd = memória[rs + off]</span>
+<span class="ins">sw</span>   <span class="reg">rs2</span>, <span class="num">off</span>(<span class="reg">rs1</span>)   <span class="cm"># memória[rs1 + off] = rs2</span>
+
+<span class="cm"># Controle de fluxo</span>
+<span class="ins">ret</span>                   <span class="cm"># retorna ao chamador</span>
+<span class="ins">jal</span>  <span class="reg">ra</span>, <span class="fn">label</span>       <span class="cm"># chama função em label</span>
+<span class="ins">beq</span>  <span class="reg">rs1</span>, <span class="reg">rs2</span>, <span class="fn">lbl</span>  <span class="cm"># salta para lbl se rs1 == rs2</span></pre>
+        </div>
+
+        <div class="callout mt-2">
+          <strong>Por que RISC-V?</strong>
+          RISC-V foi projetado com regularidade: quase todas as instruções têm o mesmo tamanho (32 bits) e seguem poucos formatos. Isso facilita tanto a implementação do processador quanto o aprendizado da arquitetura.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="montador">
+    <div class="container">
+      <div class="section-header">
+        <h2>O montador (assembler)</h2>
+        <p>O montador converte cada instrução assembly em sua representação binária exata. É onde a linguagem humana finalmente desaparece e restam apenas números.</p>
+      </div>
+
+      <p>Cada instrução RISC-V tem 32 bits de largura e um formato fixo. Quando o montador encontra <code>add a0, a0, a1</code>, ele precisa codificar exatamente isso em 32 bits, campo por campo:</p>
+
+      <div class="encoding-block mt-2">
+        <h3>CODIFICAÇÃO BINÁRIA — add a0, a0, a1</h3>
+
+        <table class="encoding-table mt-1">
+          <thead>
+            <tr>
+              <th>Campo</th>
+              <th>Bits</th>
+              <th>Valor (Binário)</th>
+              <th>Significado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>funct7</td>
+              <td>[31:25]</td>
+              <td>0000000</td>
+              <td>variante da operação (ADD)</td>
+            </tr>
+            <tr>
+              <td>rs2</td>
+              <td>[24:20]</td>
+              <td>01011</td>
+              <td>operando 2: a1 (reg 11)</td>
+            </tr>
+            <tr>
+              <td>rs1</td>
+              <td>[19:15]</td>
+              <td>01010</td>
+              <td>operando 1: a0 (reg 10)</td>
+            </tr>
+            <tr>
+              <td>funct3</td>
+              <td>[14:12]</td>
+              <td>000</td>
+              <td>subtipo da instrução</td>
+            </tr>
+            <tr>
+              <td>rd</td>
+              <td>[11:7]</td>
+              <td>01010</td>
+              <td>destino: a0 (reg 10)</td>
+            </tr>
+            <tr>
+              <td>opcode</td>
+              <td>[6:0]</td>
+              <td>0110011</td>
+              <td>tipo de instrução (OP)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="encoding-result mt-2">
+          <p>Binário completo (32 bits): <strong>00000000101101010000010100110011</strong></p>
+          <p>Hexadecimal: <strong>0x00B50533</strong></p>
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <h3 class="label-title">MODO BINÁRIO NO GODBOLT</h3>
+        <p>Com o modo binário ativo, o Godbolt mostra os opcodes hexadecimais ao lado de cada instrução assembly - exatamente o que o montador gera:</p>
+      
+        <div class="godbolt-wrap mt-1">
+          <div class="godbolt-bar">
+            <span class="godbolt-title">Godbolt — opcodes hex</span>
+          </div>
+          <iframe 
+            src="https://godbolt.org/#g:!((g:!((g:!((h:codeEditor,i:(filename:'1',fontScale:14,fontUsePx:'0',j:1,lang:___c,selection:(endColumn:2,endLineNumber:5,positionColumn:2,positionLineNumber:5,selectionStartColumn:2,selectionStartLineNumber:5,startColumn:2,startLineNumber:5),source:'//+Os+par%C3%A2metros+chegam+nos+registradores+a0+e+a1%0A//+O+valor+de+retorno+deve+estar+em+a0%0Aint+soma(int+a,+int+b)+%7B%0A++++return+a+%2B+b%3B%0A%7D'),l:'5',n:'0',o:'C+source+%231',t:'0')),k:50,l:'4',n:'0',o:'',s:0,t:'0'),(g:!((h:compiler,i:(compiler:rv32-cgcctrunk,filters:(b:'0',binary:'0',binaryObject:'1',commentOnly:'0',debugCalls:'1',demangle:'1',directives:'0',execute:'1',intel:'1',libraryCode:'1',trim:'0',verboseDemangling:'0'),flagsViewOpen:'1',fontScale:14,fontUsePx:'0',j:1,lang:___c,libs:!(),options:'-O1+-c+-ffreestanding',overrides:!(),selection:(endColumn:1,endLineNumber:2,positionColumn:1,positionLineNumber:2,selectionStartColumn:6,selectionStartLineNumber:1,startColumn:6,startLineNumber:1),source:1),l:'5',n:'0',o:'+RISC-V+(32-bits)+gcc+(trunk)+(Editor+%231)',t:'0')),k:50,l:'4',n:'0',o:'',s:0,t:'0')),l:'2',n:'0',o:'',t:'0')),version:4" 
+            title="Godbolt — modo binário" 
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resumo">
+    <div class="container">
+      <div class="section-header">
+        <h2>Resumo: O caminho completo</h2>
+        <p>Da intenção humana para o assembly até o binário.</p>
+      </div>
+
+      <div class="summary-flow">
+        <div class="summary-card">
+          <h3>Código-fonte</h3>
+          <p>Você escreve lógica em C. Legível, independente de hardware.</p>
+        </div>
+        <div class="summary-card">
+          <h3>Compilador</h3>
+          <p>GCC analisa o código e o traduz para instruções RISC-V.</p>
+        </div>
+        <div class="summary-card">
+          <h3>Assembly</h3>
+          <p>Texto legível que representa operações diretas sobre registradores.</p>
+        </div>
+        <div class="summary-card">
+          <h3>Montador</h3>
+          <p>Converte cada instrução assembly em sua representação binária de 32 bits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Recurso Educacional Aberto — Arquitetura de Computadores</p>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.transform-tab');
+    const stages = document.querySelectorAll('.transform-stage');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active de todos
+        tabs.forEach(t => t.classList.remove('active'));
+        stages.forEach(s => s.classList.remove('active'));
+
+        // Adiciona active no clicado
+        tab.classList.add('active');
+        const stageId = tab.getAttribute('data-stage');
+        document.querySelector(`.transform-stage[data-stage="${stageId}"]`).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
